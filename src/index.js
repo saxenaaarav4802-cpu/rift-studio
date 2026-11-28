@@ -302,8 +302,13 @@ async function finishOAuth(request, env) {
     "INSERT INTO sessions (id, tokens, expires_at) VALUES (?, ?, ?)"
   ).bind(id, JSON.stringify(tokens), Date.now() + SESSION_DAYS * 86400000).run();
 
-  return Response.redirect(new URL("/", request.url).toString(), 302, {
-    headers: { "Set-Cookie": cookie(id) }
+  return new Response(null, {
+  status: 302,
+  headers: {
+    "Location": new URL("/", request.url).toString(),
+    "Set-Cookie": cookie(id)
+  }
+});
   });
 }
 
