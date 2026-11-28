@@ -309,7 +309,6 @@ async function finishOAuth(request, env) {
     "Set-Cookie": cookie(id)
   }
 });
-  });
 }
 
 async function getSession(request, env) {
