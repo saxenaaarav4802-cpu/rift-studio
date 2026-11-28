@@ -601,4 +601,51 @@ async function loadComments(){
       return;
     }
 
-    $("comments
+    
+$("commentsList").innerHTML = comments.map(comment => {
+  const author = escapeHTML(comment.author || "YouTube user");
+  const message = escapeHTML(comment.text || "");
+  const video = escapeHTML(comment.videoTitle || "");
+
+  return `
+    <div class="card" style="margin-bottom:10px">
+      <strong>${author}</strong>
+      <p>${message}</p>
+      <small>${video}</small>
+    </div>`;
+}).join("");
+
+} catch(error) {
+  $("commentsList").innerHTML =
+    '<div class="empty">' + escapeHTML(error.message) + '</div>';
+}
+}
+
+async function disconnect(){
+  if(!confirm("Disconnect YouTube?")) return;
+
+  try {
+    await api("/api/logout", {method:"POST"});
+    clearDashboard();
+    setConnection(false, "Not connected");
+    toast("YouTube disconnected.");
+  } catch(error) {
+    toast(error.message);
+  }
+}
+
+function connectYouTube(){
+  window.location.href = "/auth/google";
+}
+
+$("connectBtn").addEventListener("click", connectYouTube);
+$("settingsConnect").addEventListener("click", connectYouTube);
+$("refreshBtn").addEventListener("click", refreshDashboard);
+$("videosRefresh").addEventListener("click", refreshDashboard);
+$("loadComments").addEventListener("click", loadComments);
+$("disconnectBtn").addEventListener("click", disconnect);
+
+checkStatus();
+</script>
+</body>
+</html>
